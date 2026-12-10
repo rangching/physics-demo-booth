@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理演示攤位教學網頁</title>
+<meta name="claude:search" content="給國小高年級老師使用的物理演示攤位教學網頁，收錄手搖發電機、電磁感應小火車、冷次定律、壓縮點火、水管吸塵器、偏振片六個主題。每個主題有教學影片與時間軸、可旋轉剖開的 3D 實機、可調參數的小實驗、海報四格對照、演示步驟與器材、提問預測單、生活應用與安全提醒。天空藍底、暖黃卡片，像攤位的實驗站卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* VOICE 日常學習：給帶國小高年級的老師，明亮友善但整齊好查
+   IDEA 攤位的「實驗站卡」：天空藍底、暖黃卡片、深藍粗框＋偏移實心陰影（沿用影片系列的字卡樣式）
+   PICTURE 選定攤位的教學影片放大，旁邊是可點跳轉的步驟時間軸；下方每個小實驗即時畫出結果
+   COLOUR 天空藍 #8fd5f7 地、暖黃 #ffe27a 卡、深藍 #23325a 字與框、紅紫 #c2185b 強調；夜間改深藍地
+   TYPE Noto Sans TC 900 標題＋Noto Sans TC 500 內文
+   LAYOUT 筆電：站卡一排 → 影片 62％＋右側時間軸；720px 兩欄；手機依序 標題、影片、時間軸 */
+:root{color-scheme:light dark;--sky:light-dark(#8fd5f7,#16284a);--bg:light-dark(#ffffff,#0f1a30);--soft:light-dark(#fff7d6,#17233f);--card:light-dark(#ffe27a,#24345c);--ink:light-dark(#23325a,#eef3ff);--line:light-dark(#23325a,#ffe27a);--mute:light-dark(#4a5677,#b7c3e0);--acc:light-dark(#c2185b,#ff7aa8);--cur:#ff8a1f;--light:#ffc928;--n:#e53935;--s:#2a57c6;--field:#2f8fea}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:20px;margin-bottom:10px}
+p{margin:0 0 10px}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sky{background:var(--sky)}
+.soft{background:var(--soft)}
+.card{background:var(--card);border:4px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--line);padding:18px}
+.plain{background:var(--bg);border:3px solid var(--line);border-radius:14px;padding:18px}
+.lead{font-size:17px;max-width:62ch;margin-top:10px}
+.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:24px}
+.st{display:flex;flex-direction:column;text-align:start;padding:0;overflow:hidden;background:var(--bg);border:3px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);transition:transform .15s}
+.st img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:3px solid var(--line)}
+.st b{display:block;font-size:17px;font-weight:900;padding:8px 10px 0}
+.st small{display:block;color:var(--mute);font-size:13px;padding:0 10px 10px}
+.st:hover{transform:translate(-2px,-2px)}
+.st[aria-current=true]{background:var(--card);box-shadow:6px 6px 0 var(--acc);border-color:var(--acc)}
+.hero{display:grid;gap:22px 28px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"vid head" "vid chap"}
+.hd{grid-area:head}
+.vid{grid-area:vid;align-self:start}
+.chap{grid-area:chap}
+.vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+.sub{font-size:20px;font-weight:700;color:var(--acc);margin:6px 0 10px}
+.tag{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.chap ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chap button{width:100%;display:grid;grid-template-columns:3.4em 1fr;gap:8px;text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;align-items:center}
+.chap button:hover,.chap button.on{background:var(--card)}
+.chap time{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.keys{margin:18px 0 0;padding-left:1.4em}
+.keys li{margin-bottom:6px}
+.secnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.secnav button{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.secnav button:hover{background:var(--card)}
+.stack{display:grid;gap:32px}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:28px;align-items:start}
+#lab>*{grid-column:1}
+#lab>.fig{grid-column:2;grid-row:1/span 6;margin-top:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.sechd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:16px}
+.sechd p{margin:0;color:var(--mute)}
+.lab .fig{position:relative;height:340px;margin:12px 0;background:var(--bg);border:3px solid var(--line);border-radius:12px;overflow:hidden}
+.lab .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.seg[aria-pressed=true]{background:var(--line);color:var(--bg)}
+.go{background:var(--acc);color:#fff;border:3px solid var(--line);border-radius:10px;padding:10px 20px;min-height:44px;font-weight:900;box-shadow:3px 3px 0 var(--line)}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.m3d{position:relative;aspect-ratio:16/9;max-height:680px;width:100%;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#0d0e10;display:grid;place-items:center}
+.m3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.m3d .go{position:relative}
+.poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.poster img{border:3px solid var(--line);border-radius:12px;width:100%}
+.map{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.map li{display:grid;grid-template-columns:2.2em 1fr;gap:10px;align-items:baseline}
+.map b{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--line);color:var(--bg);font-weight:900}
+.steps{margin:0;padding-left:1.4em}
+.steps li{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.qs{display:grid;gap:12px}
+.qs details{background:var(--bg);border:3px solid var(--line);border-radius:12px;padding:12px 16px}
+.qs summary{font-weight:900;font-size:17px;cursor:pointer;min-height:32px}
+.qs details p{margin:10px 0 0;padding-top:10px;border-top:2px dashed var(--line)}
+.warn{background:light-dark(#ffe3ea,#3a1c2b);border:3px solid var(--acc);border-radius:12px;padding:14px 16px}
+.warn h3{color:var(--acc)}
+.lamp{transition:fill .2s}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){#lab{grid-template-columns:minmax(0,1fr)}#lab>.fig{grid-column:1;grid-row:auto;margin-top:12px}.m3d{aspect-ratio:4/3}.stations{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "vid" "chap"}.two,.poster{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st small{display:none}.st b{font-size:14px;padding:6px}.card,.plain{padding:14px}.lab .fig{height:240px}}
+@media(prefers-reduced-motion:reduce){.st,.lamp{transition:none}}
+</style>
+</head>
+<body>
+<header class="band sky">
+ <div class="wrap">
+  <h1>物理演示攤位教學網頁</h1>
+  <p class="lead">六個攤位，每個都有一支 3–4 分鐘的教學影片、可剖開的 3D 實機、能調參數的小實驗、海報對照、演示步驟和提問單。先選一個攤位：</p>
+  <nav class="stations" id="stations" aria-label="選擇攤位"></nav>
+ </div>
+</header>
+<main id="main"></main>
+<footer class="band soft">
+ <div class="wrap">
+  <p>對象：國小高年級（10–12 歲）。影片旁白為 AI 合成語音；3D 機器、原理動畫與說明圖皆以程式繪製，數字來自程式計算核對；配樂為程式原創合成。海報為攤位使用的四格漫畫。</p>
+  <p>3D 實機需要 WebGL，建議用電腦或平板開啟；滑鼠拖曳可旋轉，滾輪縮放。</p>
+ </div>
+</footer>
+<script src="data.js"></script>
+<script>
+{
+const E = window.EPISODES || [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = t => `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+const $ = (q, el=document) => el.querySelector(q);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers = [];
+const stopTimers = () => { timers.forEach(cancelAnimationFrame); timers = []; };
+
+$('#stations').innerHTML = E.map(e => `<button class="st" data-id="${e.id}"><img src="img/${e.id}_cover.jpg" alt="" loading="lazy"><b>${e.n} ${esc(e.short)}</b><small>${esc(e.idea)}</small></button>`).join('');
+$('#stations').addEventListener('click', ev => { const b = ev.target.closest('.st'); if (b) location.hash = b.dataset.id; });
+
+/* ---------- 小實驗 ---------- */
+const LABS = {
+ ep01(el){
+  el.innerHTML = `<div class="ctl"><label for="l1">把手每秒轉幾圈：<span id="l1v"></span></label><input id="l1" type="range" min="0" max="4" step="0.1" value="2"></div>
+  <div class="fig"><svg id="l1s"></svg></div><div class="big" id="l1o"></div><p id="l1t"></p>
+  <p class="note">示意：電壓用相對大小表示，以影片中「每秒 2 圈」為 1 倍。轉速加倍 → 磁力線變化加快一倍 → 電壓約加倍。</p>`;
+  const r = $('#l1', el), s = $('#l1s', el);
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const v = +r.value, e = v/2, W = s.clientWidth, H = s.clientHeight, mid = H/2, amp = Math.min(e, 2)*H*0.2;
+   let d = ''; for (let x = 0; x <= W-120; x += 3) d += (x?'L':'M') + x.toFixed(0) + ' ' + (mid - amp*Math.sin(x/(W-120)*Math.PI*2*Math.max(v,0.0001)*1.5)).toFixed(1);
+   const on = v >= 0.6, burn = v > 3.4, glow = burn ? 1 : Math.min(1, Math.max(0, (v-0.6)/2));
+   s.innerHTML = `<line x1="0" x2="${W-120}" y1="${mid}" y2="${mid}" stroke="var(--mute)" stroke-dasharray="4 6"/><path d="${d}" fill="none" stroke="var(--cur)" stroke-width="4"/>
+    <text x="8" y="22" fill="var(--ink)" font-size="14">線圈輸出的感應電壓（轉一圈來回兩次）</text>
+    <circle cx="${W-60}" cy="${mid}" r="${26+glow*22}" fill="var(--n)" opacity="${on?glow*0.35:0}"/>
+    <circle class="lamp" cx="${W-60}" cy="${mid}" r="24" fill="${burn?'#555':on?'#ff3b30':'#7a2a2a'}" stroke="var(--line)" stroke-width="3"/>
+    <text x="${W-60}" y="${mid+56}" text-anchor="middle" fill="var(--ink)" font-size="14">LED</text>`;
+   $('#l1v', el).textContent = v.toFixed(1) + ' 圈';
+   $('#l1o', el).textContent = '電壓 ×' + e.toFixed(2);
+   $('#l1t', el).textContent = burn ? '太快了！LED 電流過大，可能會燒掉。' : on ? '燈亮了，轉越快越亮。' : '太慢了，電壓不夠，LED 還不會亮。';
+  };
+  r.addEventListener('input', draw); new ResizeObserver(draw).observe(s);
+ },
+ ep02(el){
+  const st = {back:true, front:true, both:true, guess:null};
+  el.innerHTML = `<div class="ctl">
+   <div><b>後面的磁鐵</b><div class="row" data-k="back"><button class="seg" data-v="1">N 朝內（標準）</button><button class="seg" data-v="0">翻面</button></div></div>
+   <div><b>前面的磁鐵</b><div class="row" data-k="front"><button class="seg" data-v="1">N 朝內（標準）</button><button class="seg" data-v="0">翻面</button></div></div>
+   <div><b>磁鐵數量</b><div class="row" data-k="both"><button class="seg" data-v="1">兩顆都在</button><button class="seg" data-v="0">拿掉一顆</button></div></div>
+   <div><b>先猜猜看</b><div class="row" data-k="guess"><button class="seg" data-v="f">往前跑</button><button class="seg" data-v="b">往後跑</button><button class="seg" data-v="n">不會跑</button></div></div>
+   <div class="row"><button class="go" id="l2go">放進線圈！</button></div></div>
+   <div class="fig"><svg id="l2s"></svg></div><p id="l2t">選好擺法、先猜，再按「放進線圈！」</p>
+   <p class="note">「標準」指影片中的擺法：兩顆磁鐵的 N 極都朝向電池（同極朝外）。實際往哪邊跑還和電池方向有關，攤位上以實測為準。</p>`;
+  const s = $('#l2s', el); let x = 0, dir = 0;
+  const sync = () => el.querySelectorAll('.row[data-k] .seg').forEach(b => { const k = b.parentNode.dataset.k; b.setAttribute('aria-pressed', String(String(k==='guess'?st[k]:+st[k]) === b.dataset.v)); });
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const W = s.clientWidth, H = s.clientHeight, cy = H/2, cx = W/2 + x*W*0.32;
+   let coil = ''; for (let i = 20; i < W-20; i += 12) coil += `<ellipse cx="${i}" cy="${cy}" rx="5" ry="${H*0.2}" fill="none" stroke="#B5713A" stroke-width="2.5"/>`;
+   const lit = dir && st.both ? `<rect x="${cx-70}" y="${cy-H*0.21}" width="140" height="${H*0.42}" fill="var(--cur)" opacity=".35"/>` : '';
+   const mag = (px, n) => `<rect x="${px-12}" y="${cy-30}" width="24" height="60" rx="5" fill="${n?'var(--n)':'var(--s)'}" stroke="var(--line)" stroke-width="2"/>`;
+   s.innerHTML = lit + coil + `<rect x="${cx-48}" y="${cy-18}" width="96" height="36" rx="8" fill="#3b3b3b" stroke="var(--line)" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#fff" font-size="13">電池</text>`
+    + mag(cx-62, st.back) + (st.both ? mag(cx+62, st.front) : '')
+    + `<text x="12" y="22" fill="var(--ink)" font-size="14">橘色＝有電流、變成電磁鐵的那一段線圈</text><text x="${W-12}" y="${H-12}" text-anchor="end" fill="var(--ink)" font-size="14">前進方向 →</text>`;
+  };
+  el.querySelectorAll('.row[data-k]').forEach(row => row.addEventListener('click', ev => { const b = ev.target.closest('.seg'); if (!b) return; const k = row.dataset.k; st[k] = k==='guess' ? b.dataset.v : b.dataset.v === '1'; sync(); stopTimers(); x = 0; dir = 0; draw(); }));
+  $('#l2go', el).addEventListener('click', () => {
+   stopTimers(); x = 0;
+   const res = !st.both ? 'n' : st.back === st.front ? (st.back ? 'f' : 'b') : 'n';
+   dir = res === 'f' ? 1 : res === 'b' ? -1 : 0;
+   const why = {f:'兩顆磁鐵一被吸、一被推，力的方向相同，火車往前跑。', b:'兩顆都翻面，力的方向一起反過來，火車往後跑。', n: st.both ? '兩顆磁鐵的力方向相反，互相抵消，火車不會跑（頂多抖一下）。' : '少了一顆磁鐵，電路斷了、沒有電流，火車不會跑。這證明推力來自電池的電流。'}[res];
+   const g = st.guess ? (st.guess === res ? '猜對了！' : '和你猜的不一樣。') : '';
+   $('#l2t', el).textContent = g + why;
+   if (!st.both) { draw(); return; }
+   if (!dir) { let t = 0; const j = () => { t++; x = Math.sin(t*0.9)*0.01*(t<30); draw(); if (t < 30 && !reduce) timers.push(requestAnimationFrame(j)); }; j(); return; }
+   if (reduce) { x = dir; draw(); return; }
+   const step = () => { x += dir*0.008; draw(); if (Math.abs(x) < 1) timers.push(requestAnimationFrame(step)); }; step();
+  });
+  sync(); new ResizeObserver(draw).observe(s);
+ },
+ ep03(el){
+  const VT = {cu:0.184, al:0.184/0.633, pvc:null}, NAME = {cu:'紫銅管', al:'鋁管', pvc:'塑膠管'};
+  let mat = 'cu';
+  el.innerHTML = `<div class="ctl"><div><b>管子材質</b><div class="row" id="l3m"><button class="seg" data-v="cu">紫銅</button><button class="seg" data-v="al">鋁</button><button class="seg" data-v="pvc">塑膠</button></div></div>
+   <label for="l3h">管子長度：<span id="l3hv"></span></label><input id="l3h" type="range" min="0.3" max="1.5" step="0.05" value="1">
+   <div class="row"><button class="go" id="l3go">同時放手！</button></div></div>
+   <div class="fig"><svg id="l3s"></svg></div><div class="big" id="l3o"></div>
+   <p class="note">銅管的終端速度 0.18 m/s 取自影片的計算（同尺寸磁鐵與管壁）；鋁管依導電率（鋁約為銅的 63％）估算；塑膠管不導電，沒有渦電流。彈珠：t = √(2h／g)。</p>`;
+  const h = $('#l3h', el), s = $('#l3s', el); let pm = 0, pb = 0;
+  const times = () => { const H = +h.value, tb = Math.sqrt(2*H/9.8), v = VT[mat]; return [tb, v ? H/v + v/9.8 : tb]; };
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const W = s.clientWidth, Hh = s.clientHeight, top = 30, bot = Hh-24, L = bot-top, [tb, tm] = times();
+   const tube = x => `<rect x="${x-22}" y="${top}" width="44" height="${L}" rx="6" fill="${mat==='pvc'?'#dfe7ee':mat==='al'?'#c9ced6':'#c8794a'}" opacity=".55" stroke="var(--line)" stroke-width="2"/>`;
+   s.innerHTML = tube(W*0.3) + tube(W*0.7)
+    + `<circle cx="${W*0.3}" cy="${top+10+pb*(L-20)}" r="11" fill="#9aa3ad" stroke="var(--line)" stroke-width="2"/>`
+    + `<rect x="${W*0.7-11}" y="${top+pm*(L-24)}" width="22" height="24" rx="4" fill="var(--s)" stroke="var(--line)" stroke-width="2"/><rect x="${W*0.7-11}" y="${top+pm*(L-24)}" width="22" height="12" rx="4" fill="var(--n)"/>`
+    + `<text x="${W*0.3}" y="20" text-anchor="middle" fill="var(--ink)" font-size="14">彈珠 ${tb.toFixed(2)} 秒</text><text x="${W*0.7}" y="20" text-anchor="middle" fill="var(--ink)" font-size="14">磁鐵 ${tm.toFixed(2)} 秒</text>`;
+   $('#l3hv', el).textContent = (+h.value).toFixed(2) + ' 公尺';
+   $('#l3o', el).textContent = mat === 'pvc' ? '一樣快，沒有變慢' : `磁鐵慢了 ${(tm/tb).toFixed(0)} 倍`;
+  };
+  const sync = () => $('#l3m', el).querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === mat)));
+  $('#l3m', el).addEventListener('click', ev => { const b = ev.target.closest('.seg'); if (b) { mat = b.dataset.v; stopTimers(); pm = pb = 0; sync(); draw(); } });
+  h.addEventListener('input', () => { stopTimers(); pm = pb = 0; draw(); });
+  $('#l3go', el).addEventListener('click', () => {
+   stopTimers(); const [tb, tm] = times(), Hm = +h.value, v = VT[mat];
+   if (reduce) { pm = pb = 1; draw(); return; }
+   const t0 = performance.now();
+   const tick = now => { const t = (now-t0)/1000;
+    pb = Math.min(1, 0.5*9.8*t*t/Hm);
+    pm = v ? Math.min(1, Math.max(0, v*t - v*v/9.8*(1-Math.exp(-9.8*t/v)))/Hm) : pb;
+    draw(); if (pm < 1 || pb < 1) timers.push(requestAnimationFrame(tick)); };
+   timers.push(requestAnimationFrame(tick));
+  });
+  sync(); new ResizeObserver(draw).observe(s);
+ },
+ ep04(el){
+  let fast = true;
+  el.innerHTML = `<div class="ctl"><label for="l4r">壓縮比（空氣被壓到原來的幾分之一）：<span id="l4rv"></span></label><input id="l4r" type="range" min="1" max="25" step="0.5" value="15">
+   <div><b>壓的速度</b><div class="row" id="l4f"><button class="seg" data-v="1">又快又用力</button><button class="seg" data-v="0">慢慢壓</button></div></div></div>
+   <div class="fig"><svg id="l4s"></svg></div><div class="big" id="l4o"></div><p id="l4t"></p>
+   <p class="note">快壓視為絕熱壓縮：T₂ = T₁ ×（壓縮比）^0.4，空氣 γ = 1.4，起始 27 °C（300 K）。慢慢壓時熱從筒壁散掉，溫度幾乎不升。著火範圍採海報標示的 500–800 °C；柴油引擎壓縮比約 15–22。</p>`;
+  const r = $('#l4r', el), s = $('#l4s', el);
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const R = +r.value, T = fast ? 300*R**0.4 - 273 : 27, fire = T >= 500, W = s.clientWidth, H = s.clientHeight;
+   const x0 = W*0.12, cw = Math.min(110, W*0.22), top = 24, bot = H-24, py = bot - (bot-top-10)/R;
+   const heat = Math.min(1, Math.max(0, (T-27)/790));
+   const col = `rgb(${Math.round(120+135*heat)},${Math.round(190-120*heat)},${Math.round(240-200*heat)})`;
+   s.innerHTML = `<rect x="${x0}" y="${top}" width="${cw}" height="${bot-top}" rx="8" fill="none" stroke="var(--line)" stroke-width="3"/>
+    <rect x="${x0+4}" y="${py}" width="${cw-8}" height="${bot-py-4}" fill="${col}"/>
+    <rect x="${x0+cw/2-6}" y="${top-14}" width="12" height="${py-top+6}" fill="#8a929c"/><rect x="${x0+2}" y="${py-14}" width="${cw-4}" height="14" rx="3" fill="#5b6470" stroke="var(--line)" stroke-width="2"/>
+    ${fire ? `<path d="M${x0+cw/2-14} ${bot-6} q14 -${Math.max(18,bot-py-16)} 28 0 z" fill="var(--light)" stroke="var(--cur)" stroke-width="2"/>` : `<circle cx="${x0+cw/2}" cy="${bot-10}" r="6" fill="#fff" stroke="#bbb"/>`}
+    <rect x="${W-70}" y="${top}" width="26" height="${bot-top}" rx="13" fill="none" stroke="var(--line)" stroke-width="3"/>
+    <rect x="${W-66}" y="${bot-4-(bot-top-8)*Math.min(T,900)/900}" width="18" height="${(bot-top-8)*Math.min(T,900)/900}" rx="9" fill="${col}"/>
+    ${[[0,'0 °C'],[500,'500 °C 著火'],[800,'800 °C']].map(([t,l]) => { const y = bot-4-(bot-top-8)*t/900; return `<line x1="${W-80}" x2="${W-40}" y1="${y}" y2="${y}" stroke="var(--acc)" stroke-width="2"/><text x="${W-86}" y="${y+5}" text-anchor="end" fill="var(--ink)" font-size="14">${l}</text>`; }).join('')}`;
+   $('#l4rv', el).textContent = R.toFixed(1);
+   $('#l4o', el).textContent = Math.round(T) + ' °C';
+   $('#l4t', el).textContent = !fast ? '慢慢壓，熱有時間散掉，棉花不會著火。' : fire ? '棉花著火了！柴油引擎就是這樣點火。' : '空氣變熱了，但還不夠熱。再壓多一點？';
+  };
+  const sync = () => $('#l4f', el).querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === fast)));
+  $('#l4f', el).addEventListener('click', ev => { const b = ev.target.closest('.seg'); if (b) { fast = b.dataset.v === '1'; sync(); draw(); } });
+  r.addEventListener('input', draw); sync(); new ResizeObserver(draw).observe(s);
+ },
+ ep05(el){
+  el.innerHTML = `<div class="ctl"><label for="l5r">把手每秒轉幾圈：<span id="l5v"></span></label><input id="l5r" type="range" min="0.5" max="4" step="0.1" value="1"></div>
+   <div class="fig"><svg id="l5s"></svg></div><div class="big" id="l5o"></div>
+   <p class="note">壓力差 ∝ 速度²（白努利原理），用相對大小表示，以每秒 1 圈為 1 倍。轉快兩倍 → 壓力差四倍。</p>`;
+  const r = $('#l5r', el), s = $('#l5s', el);
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const v = +r.value, p = v*v, W = s.clientWidth, H = s.clientHeight, cx = W*0.32, cy = H/2, R = Math.min(W*0.26, H*0.4);
+   let arcs = ''; for (let i = 0; i < 8; i++) { const a = i*Math.PI/4, a2 = a + 0.5; arcs += `<path d="M${cx+R*0.75*Math.cos(a)} ${cy+R*0.75*Math.sin(a)} A${R*0.75} ${R*0.75} 0 0 1 ${cx+R*0.75*Math.cos(a2)} ${cy+R*0.75*Math.sin(a2)}" fill="none" stroke="var(--field)" stroke-width="${2+v}" marker-end="url(#ar)"/>`; }
+   const bw = W*0.34, bx = W*0.6, bh = Math.min(1, p/16)*(H-60);
+   s.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--field)"/></marker></defs>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R*0.3}" fill="var(--soft)" stroke="var(--field)" stroke-dasharray="4 4"/>${arcs}
+    <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="var(--ink)" font-size="13">低壓</text><text x="${cx}" y="${cy+R+18}" text-anchor="middle" fill="var(--ink)" font-size="13">由上往下看筒子</text>
+    <rect x="${bx}" y="${H-30-bh}" width="${bw*0.5}" height="${bh}" fill="var(--acc)"/><line x1="${bx-6}" x2="${bx+bw*0.7}" y1="${H-30}" y2="${H-30}" stroke="var(--line)" stroke-width="2"/>
+    <text x="${bx}" y="${H-10}" fill="var(--ink)" font-size="14">壓力差</text>`;
+   $('#l5v', el).textContent = v.toFixed(1) + ' 圈';
+   $('#l5o', el).textContent = '壓力差 ×' + p.toFixed(1);
+  };
+  r.addEventListener('input', draw); new ResizeObserver(draw).observe(s);
+ },
+ ep06(el){
+  el.innerHTML = `<div class="ctl"><label for="l6a">第二片轉開的角度 θ：<span id="l6v"></span></label><input id="l6a" type="range" min="0" max="90" step="1" value="45">
+   <div class="row" id="l6p">${[0,30,45,60,90].map(a => `<button class="seg" data-v="${a}">${a}°</button>`).join('')}</div></div>
+   <div class="fig"><svg id="l6s"></svg></div><div class="big" id="l6o"></div>
+   <p class="note">馬呂斯定律：通過第二片的亮度 = cos²θ（以通過第一片後的亮度為 100％）。</p>`;
+  const r = $('#l6a', el), s = $('#l6s', el);
+  const disc = (cx, cy, R, ang, id) => { let l = ''; for (let i = -R+8; i < R; i += 10) l += `<line x1="${i}" x2="${i}" y1="${-R}" y2="${R}" stroke="var(--line)" stroke-width="1.6" opacity=".55"/>`;
+   return `<clipPath id="${id}"><circle r="${R}"/></clipPath><g transform="translate(${cx} ${cy}) rotate(${ang})"><circle r="${R}" fill="var(--mute)" opacity=".3"/><g clip-path="url(#${id})">${l}</g><circle r="${R}" fill="none" stroke="var(--line)" stroke-width="3"/></g>`; };
+  const draw = () => {
+   if (!s.clientWidth || !s.clientHeight) return;
+   const a = +r.value, I = Math.cos(a*Math.PI/180)**2, W = s.clientWidth, H = s.clientHeight, cy = H/2, R = Math.min(H*0.32, W*0.13);
+   s.innerHTML = `<rect x="0" y="${cy-R*0.5}" width="${W*0.62}" height="${R}" fill="var(--light)" opacity=".55"/><rect x="${W*0.62}" y="${cy-R*0.5}" width="${W*0.38}" height="${R}" fill="var(--light)" opacity="${(0.55*I).toFixed(3)}"/>`
+    + disc(W*0.3, cy, R, 0, 'c1') + disc(W*0.6, cy, R, a, 'c2')
+    + `<circle cx="${W*0.88}" cy="${cy}" r="${R*0.6}" fill="var(--light)" opacity="${(0.15+0.85*I).toFixed(3)}" stroke="var(--line)" stroke-width="2"/>
+    <text x="${W*0.3}" y="${cy+R+22}" text-anchor="middle" fill="var(--ink)" font-size="14">第一片</text><text x="${W*0.6}" y="${cy+R+22}" text-anchor="middle" fill="var(--ink)" font-size="14">第二片</text><text x="${W*0.88}" y="${cy+R+22}" text-anchor="middle" fill="var(--ink)" font-size="14">亮度</text>`;
+   $('#l6v', el).textContent = a + '°';
+   $('#l6o', el).textContent = `亮度 ${Math.round(I*100)}％`;
+   $('#l6p', el).querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === a)));
+  };
+  $('#l6p', el).addEventListener('click', ev => { const b = ev.target.closest('.seg'); if (b) { r.value = b.dataset.v; draw(); } });
+  r.addEventListener('input', draw); new ResizeObserver(draw).observe(s);
+ }
+};
+
+/* ---------- 頁面 ---------- */
+const render = id => {
+ stopTimers();
+ const e = E.find(x => x.id === id) || E[0];
+ document.querySelectorAll('.st').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === e.id)));
+ const steps = e.chapters.filter(c => c.label.startsWith('步驟'));
+ $('#main').innerHTML = `
+ <section class="band"><div class="wrap">
+  <div class="hero">
+   <div class="hd"><span class="tag">攤位 ${e.n}｜${esc(e.idea)}</span><h2>${esc(e.title)}</h2><p class="sub">${esc(e.sub)}</p>${e.blurb.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+   <div class="vid"><video id="v" controls playsinline preload="metadata" poster="img/${e.id}_cover.jpg" src="video/${e.id}.mp4"></video>
+    <ol class="keys">${e.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ol></div>
+   <div class="chap"><h3>影片時間軸</h3><ol>${e.chapters.map(c => `<li><button data-t="${c.t}"><time>${mmss(c.t)}</time><span>${esc(c.label)}</span></button></li>`).join('')}</ol></div>
+  </div>
+  <nav class="secnav" aria-label="本攤位內容">${[['lab','動手調調看'],['m3d','3D 實機'],['poster','海報對照'],['demo','演示步驟與器材'],['qs','提問與預測'],['apps','生活應用與提醒']].map(([k,l]) => `<button data-go="${k}">${l}</button>`).join('')}</nav>
+ </div></section>
+ <section class="band soft" id="s-lab"><div class="wrap stack">
+  <div class="card lab"><div class="sechd"><h3>動手調調看：${esc(e.lab)}</h3></div><div id="lab"></div></div>
+  <div id="s-m3d"><div class="sechd"><h3>3D 實機</h3><p>可旋轉、剖開、拆解，滑桿調參數</p></div>
+   <div class="m3d" id="m3d"><img src="img/${e.id}_cover.jpg" alt=""><button class="go" id="open3d">開啟 3D 實機</button></div>
+   <p class="note">在攤位上用平板播放時，可以先開好 3D 再請學生操作。<a href="machine/${e.id}.html" target="_blank" rel="noopener">在新分頁開啟全螢幕版</a></p></div>
+ </div></section>
+ <section class="band" id="s-poster"><div class="wrap poster">
+  <a href="img/${e.id}_poster.jpg" target="_blank" rel="noopener"><img src="img/${e.id}_poster.jpg" alt="${esc(e.title)} 攤位四格海報" loading="lazy"></a>
+  <div><h2>海報四格，對應影片四個步驟</h2><p class="note" style="margin-bottom:14px">看完影片 → 對照海報 → 動手做。</p>
+   <ol class="map">${steps.map((c,i) => `<li><b>${i+1}</b><span>${esc(c.label.replace(/^步驟 \d｜/,''))}<br><small class="note">影片 ${mmss(c.t)}</small></span></li>`).join('')}</ol>
+   <div class="plain"><h3>老師要知道</h3><p>${esc(e.poster)}</p></div></div>
+ </div></section>
+ <section class="band soft" id="s-demo"><div class="wrap two">
+  <div><h2>攤位演示步驟</h2><ol class="steps" style="margin-top:14px">${e.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+  <div class="card"><h3>器材清單</h3><ul class="chips">${e.materials.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>
+ </div></section>
+ <section class="band" id="s-qs"><div class="wrap">
+  <div class="sechd"><h2>提問與預測</h2><p>先讓學生猜，再點開看答案</p></div>
+  <div class="qs">${e.questions.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div>
+ </div></section>
+ <section class="band soft" id="s-apps"><div class="wrap two">
+  <div><h2>生活應用</h2><ul class="chips" style="margin:14px 0 22px">${e.apps.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+   <h3>教師小提醒</h3><ul>${e.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div class="warn"><h3>安全提醒</h3><p>${esc(e.safety)}</p><p>${esc(e.safety_extra)}</p></div>
+ </div></section>`;
+ LABS[e.id]($('#lab'));
+ const v = $('#v');
+ $('.chap').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; v.currentTime = +b.dataset.t; v.play().catch(() => {}); });
+ v.addEventListener('timeupdate', () => { let on = null; document.querySelectorAll('.chap button').forEach(b => { if (+b.dataset.t <= v.currentTime + 0.2) on = b; b.classList.remove('on'); }); on && on.classList.add('on'); });
+ $('.secnav').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) $('#s-' + b.dataset.go).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+ $('#open3d').addEventListener('click', () => { $('#m3d').innerHTML = `<iframe src="machine/${e.id}.html" title="${esc(e.title)} 3D 實機" allow="fullscreen"></iframe>`; });
+ document.title = `${e.title}｜物理演示攤位教學網頁`;
+};
+const route = () => { const id = location.hash.slice(1); render(E.some(x => x.id === id) ? id : 'ep01'); };
+addEventListener('hashchange', () => { route(); $('#main').scrollIntoView(); });
+route();
+}
+</script>
+</body>
+</html>
